@@ -376,3 +376,231 @@ textarea {
     background-image: url('public/Bgs/heroBg576Dark.svg');
   }
 }
+
+/* DUELFRONT (game-style theme, matches reference/03-army-editor.png) */
+.duelfront {
+  --df-bg: #17213a;
+  --df-navy: #22314f;
+  --df-blue: #2f4b7c;
+  --df-gold: #e8b33a;
+  --df-gold-light: #f7d97a;
+  --df-gold-dark: #7a5410;
+  --df-cream: #f3e3b8;
+  --df-brown: #4a3317;
+  --df-green: #2f8a3c;
+  --df-text: #f4ecd8;
+  --df-muted: #c9d1e0;
+  --df-font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --df-font-body: 'Noto Sans', 'Segoe UI', Arial, sans-serif;
+}
+
+html:has(> body.duelfront) {
+  background-color: var(--df-bg) !important;
+}
+
+body.duelfront {
+  background-color: var(--df-bg) !important;
+  font-family: var(--df-font-body);
+}
+
+.duelfront main {
+  max-width: 560px;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+/* page.njk wraps content in a col-lg-8 column; let the page control its own width */
+.duelfront .col-lg-8 {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+/* Chamfered gold frame with an inner fill. Use .df-frame as the gold border and .df-fill as the face. */
+.df-frame {
+  --df-cut: 14px;
+  background: var(--df-gold);
+  padding: 4px;
+  margin-bottom: 18px;
+  clip-path: polygon(
+    var(--df-cut) 0, calc(100% - var(--df-cut)) 0,
+    100% var(--df-cut), 100% calc(100% - var(--df-cut)),
+    calc(100% - var(--df-cut)) 100%, var(--df-cut) 100%,
+    0 calc(100% - var(--df-cut)), 0 var(--df-cut)
+  );
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.df-fill {
+  --df-cut: 10px;
+  background: var(--df-navy);
+  padding: 16px 18px;
+  clip-path: polygon(
+    var(--df-cut) 0, calc(100% - var(--df-cut)) 0,
+    100% var(--df-cut), 100% calc(100% - var(--df-cut)),
+    calc(100% - var(--df-cut)) 100%, var(--df-cut) 100%,
+    0 calc(100% - var(--df-cut)), 0 var(--df-cut)
+  );
+}
+
+.df-fill-cream {
+  background: var(--df-cream);
+}
+
+.df-fill-green {
+  background: var(--df-green);
+}
+
+/* Title */
+.duelfront h1 {
+  font-family: var(--df-font-display);
+  font-weight: 700;
+  font-size: 3rem;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--df-gold-light) !important;
+  text-shadow: 0 3px 0 var(--df-gold-dark), 0 0 2px #000;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.df-title {
+  padding: 8px 0 18px;
+}
+
+.df-tag-frame .df-tag {
+  padding: 12px 16px;
+}
+
+.df-tag p {
+  margin: 0;
+  text-align: center;
+  font-family: var(--df-font-body);
+  font-weight: 600;
+  color: var(--df-brown) !important;
+}
+
+/* Hero image */
+.df-hero-frame {
+  padding: 4px;
+}
+
+.df-hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Panels */
+.df-panel h2 {
+  font-family: var(--df-font-display);
+  font-weight: 700;
+  font-size: 1.9rem;
+  color: var(--df-gold-light) !important;
+  text-shadow: 0 2px 0 var(--df-gold-dark);
+  margin: 0 0 10px;
+}
+
+.df-panel p {
+  font-family: var(--df-font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--df-text) !important;
+  margin: 0 0 14px;
+}
+
+.df-link {
+  color: var(--df-gold-light) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Call-to-action button */
+.df-button-frame {
+  display: inline-block;
+  text-decoration: none;
+  --df-cut: 10px;
+}
+
+.df-button {
+  display: inline-block;
+  padding: 10px 26px;
+  font-family: var(--df-font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  color: #fff !important;
+  text-shadow: 0 2px 0 #000;
+}
+
+/* Layout: stacked on mobile, two columns on desktop (see media query below) */
+.df-layout {
+  display: block;
+}
+
+.df-col-main,
+.df-col-side {
+  min-width: 0;
+}
+
+/* Screenshots */
+.df-panel .row {
+  margin-left: -6px;
+  margin-right: -6px;
+}
+
+.df-panel .col {
+  padding: 6px;
+}
+
+.df-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid var(--df-gold);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.df-footnote {
+  text-align: center;
+  font-family: var(--df-font-body);
+  font-size: 0.9rem;
+  color: var(--df-muted) !important;
+  margin: 28px 0 0;
+}
+
+.df-footnote .df-link {
+  font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .duelfront main {
+    max-width: 760px;
+  }
+
+  .duelfront h1 {
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .duelfront main {
+    max-width: 1140px;
+  }
+
+  .duelfront h1 {
+    font-size: 4.5rem;
+  }
+
+  .df-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 0 32px;
+    align-items: start;
+  }
+
+  .df-col-side .df-panel-frame {
+    margin-bottom: 0;
+  }
+}
